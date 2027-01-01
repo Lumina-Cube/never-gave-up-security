@@ -15,141 +15,143 @@
   <meta property="og:url" content="https://nevergaveupsecurity.co.za/about.html">
   <meta property="og:image" content="https://nevergaveupsecurity.co.za/assets/img/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" type="image/png" href="assets/img/icon.png">
-  <link rel="apple-touch-icon" href="assets/img/icon.png">
-  <link rel="preload" href="assets/fonts/albertsans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=81cf1a6c">
-  <script src="script.js?v=551654fd" defer></script>
+  <link rel="icon" type="image/png" href="assets/img/icon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/img/icon.png?v=2">
+  <link rel="preload" href="assets/fonts/hankengrotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/barlow-semicondensed-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=570b9669">
+  <link rel="stylesheet" href="header.css?v=658245a2">
+  <script src="header.js?v=b0726b1e" defer></script>
+  <script src="script.js?v=e11b3d0b" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "name": "Never Gave Up Security", "url": "https://nevergaveupsecurity.co.za/", "image": "https://nevergaveupsecurity.co.za/assets/img/og.jpg", "telephone": "+27117769081", "email": "info@nevergaveupsecurity.co.za", "foundingDate": "2021", "address": {"@type": "PostalAddress", "streetAddress": "15 Mignonette Street, Primrose", "addressLocality": "Germiston", "addressRegion": "Gauteng", "postalCode": "1401", "addressCountry": "ZA"}, "areaServed": "Gauteng"}</script>
 </head>
 
 <body>
   <a class="skip" href="#main">Skip to main content</a>
 
-  <header class="site-header">
-    <a class="logo" href="index.html"><img src="assets/img/logo-light.webp" width="180" height="200" alt=""><span>Never Gave Up Security</span></a>
-    <nav class="nav" aria-label="Main">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html" aria-current="page">About</a></li>
-        <li class="has-drop"><a href="services.html">Services<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a><div class="drop"><a href="services.html#residential">Residential Security</a><a href="services.html#commercial">Commercial Security</a><a href="services.html#patrol">Access &amp; Patrol Guarding</a><a href="services.html#events">Event &amp; Function Security</a><a href="services.html#more">Bouncer &amp; Escort Services</a></div></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="btn btn-red" href="tel:+27117769081">Call Us: 011 776 9081</a>
-    <button class="icon-btn menu-open" type="button" popovertarget="menu" aria-label="Open menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
-  </header>
-
-  <div class="menu" id="menu" popover>
-    <div class="menu-top">
-      <span class="logo"><img src="assets/img/logo-light.webp" width="180" height="200" alt=""><span>Never Gave Up Security</span></span>
-      <button class="icon-btn" type="button" popovertarget="menu" popovertargetaction="hide" aria-label="Close menu"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <!-- Shared header: the same in all five pages. Styles in header.css, behaviour in header.js -->
+  <div class="strip-bar">
+    <p><strong>On duty 24 hours a day</strong> <span data-duty></span></p>
+    <div class="strip-links">
+      <a href="mailto:info@nevergaveupsecurity.co.za">info@nevergaveupsecurity.co.za</a>
+      <a href="https://wa.me/27645315353" target="_blank" rel="noopener">WhatsApp 064 531 5353</a>
     </div>
-    <nav aria-label="Menu">
+  </div>
+
+  <header class="mast">
+    <a class="mast-logo" href="index.html"><img src="assets/img/ngu-lockup-dark.svg" width="460" height="100" alt="Never Gave Up Security, home"></a>
+    <nav class="mast-nav" aria-label="Main">
       <a href="index.html">Home</a>
       <a href="about.html" aria-current="page">About</a>
-      <a href="services.html">Services</a>
+      <div class="mast-item">
+        <a href="services.html">Services</a>
+        <button class="mast-toggle" type="button" aria-expanded="false" aria-controls="services-panel" aria-label="Show services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      </div>
       <a href="gallery.html">Gallery</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <a class="btn btn-red" href="tel:+27117769081">Call Us: 011 776 9081</a>
-  </div>
-
-  <main id="main">
-    <section class="hero dark is-inner">
-      <div class="hero-photo"><img src="assets/img/head-about.webp" width="1320" height="900" alt="Four Never Gave Up Security officers in front of a company banner" style="--focus: 50% 15%" fetchpriority="high"></div>
-      <div class="hero-text">
-        <h1>About Our Company</h1>
-        <p class="lead">Reliable, professional security services that meet the everyday safety needs of homes, businesses, and events.</p>
-      </div>
-    </section>
-
-    <nav class="jump" aria-label="On this page"><ul><li><a href="#company">Our Company</a></li><li><a href="#mission">Our Mission</a></li><li><a href="#training">Training</a></li><li><a href="#profile">Business Profile</a></li><li><a href="#contact">Contact</a></li></ul></nav>
-
-    <section class="section split" id="company">
+    <a class="mast-call" href="tel:+27117769081" aria-label="Call us on 011 776 9081"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a13 13 0 006 6l2-3 5 2v4a2 2 0 01-2 2A18 18 0 013 5a2 2 0 012-2Z"/></svg><div><span>Call us, day or night</span><b>011 776 9081</b></div></a>
+    <button class="mast-burger" type="button" aria-haspopup="dialog" aria-label="Open menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    <div class="mast-panel" id="services-panel">
       <div>
-        <p class="label">Who we are</p>
-        <h2>Reliable Protection You Can Trust</h2>
-        <p><strong>Never Gave Up Security</strong> is a proudly black-owned South African security company, established in <strong>2021</strong> by <strong>Sizwe Madonsela</strong>. The company was founded with a clear purpose: to provide reliable, professional security services that meet the everyday safety needs of homes, businesses, and events.</p>
-        <p>The company operates <strong>24 hours a day</strong>, with its physical offices based in <strong>Germiston, Gauteng</strong>, while delivering services across multiple areas as required.</p>
-        <p>Our services include <strong>residential</strong>, <strong>commercial</strong>, <strong>indoor</strong>, <strong>outdoor</strong>, and <strong>function guarding</strong>. Our guards maintain a visible, disciplined presence while upholding high standards of professionalism and accountability.</p>
-      </div>
-      <div class="photo" style="--shape: .95"><img src="assets/img/coat-864.webp" width="864" height="896" alt="Three Never Gave Up Security officers in formal uniform" style="--focus: 50% 10%" loading="lazy" decoding="async"></div>
-    </section>
-
-    <section class="section dark" id="mission">
-      <p class="label">Our mission</p>
-      <p class="statement">To strive towards perfection and to be recognised as the leader in security services.</p>
-    </section>
-
-    <section class="section split is-flipped" id="training">
-      <div>
-        <p class="label">Our officers</p>
-        <h2>Highly screened and well trained</h2>
-        <p>Our officers are hand picked, then trained in:</p>
-        <ul class="bullets">
-          <li>Basic security functions</li>
-          <li>Professional attitude and appearance</li>
-          <li>Public relations</li>
-          <li>Crisis management</li>
-          <li>First Aid</li>
-        </ul>
-      </div>
-      <div class="photo" style="--shape: .92"><img src="assets/img/jackets-721.webp" width="721" height="934" alt="Three officers in black Never Gave Up Security jackets and caps, one carrying a radio" style="--focus: 50% 0%" loading="lazy" decoding="async"></div>
-    </section>
-
-    <!-- Accreditation: remove "hidden" once the client confirms both certificates were renewed (they expired in June and August 2026) -->
-    <section class="section" hidden>
-      <h2>Registered and accredited</h2>
-      <div class="also">
-        <div><h3>PSIRA registered</h3><p>Security service provider, registration number 4337966.</p></div>
-        <div><h3>B-BBEE Level 1</h3><p>100% black-owned, with 135% procurement recognition.</p></div>
-      </div>
-    </section>
-
-    <section class="section soft" id="profile">
-      <div class="row-head" style="flex-wrap: wrap">
-        <div><p class="label">Company Overview</p><h2>Download Our Business Profile</h2></div>
-        <a class="btn btn-line" href="assets/never-gave-up-security-profile.pdf" download>Download (PDF, 1.2 MB)<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg></a>
-      </div>
-    </section>
-
-    <section class="section dark closing" id="contact">
-      <h2>Get in touch</h2>
-      <div>
+        <h2>Our Services</h2>
         <p>Professional protection for your home, business, and events across Gauteng.</p>
-        <div class="actions">
-          <a class="btn btn-red" href="contact.html">Contact Us</a>
-          <a class="btn btn-line" href="tel:+27117769081"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.500 1.500a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg>011 776 9081</a>
-        </div>
+        <a class="mast-all" href="services.html">All services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-    </section>
-  </main>
-
-  <footer class="footer dark">
-    <div class="footer-top">
-      <a class="logo" href="index.html"><img src="assets/img/logo-light.webp" width="180" height="200" alt=""><span>Never Gave Up Security</span></a>
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="gallery.html">Gallery</a></li>
-        <li><a href="contact.html">Contact</a></li>
+      <ul class="mast-services">
+          <li style="--n: 0"><a href="services.html#residential">Residential Security<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li style="--n: 1"><a href="services.html#commercial">Commercial Security<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li style="--n: 2"><a href="services.html#patrol">Access &amp; Patrol Guarding<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li style="--n: 3"><a href="services.html#events">Event &amp; Function Security<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
+          <li style="--n: 4"><a href="services.html#more">Bouncer &amp; Escort Services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
       </ul>
-      <address>
-        <a href="tel:+27117769081">011 776 9081</a><br>
-        <a href="mailto:info@nevergaveupsecurity.co.za">info@nevergaveupsecurity.co.za</a><br>
-        15 Mignonette Street, Primrose, Germiston, 1401
-      </address>
+      <div class="mast-photos" aria-hidden="true">
+        <figure class="is-on"><img src="assets/img/g6-768.webp" width="768" height="512" alt="" loading="lazy"><figcaption>Homes, estates, private properties</figcaption></figure>
+        <figure><img src="assets/img/uniforms-1061.webp" width="1061" height="896" alt="" loading="lazy"><figcaption>Offices, retail, warehouses, business premises</figcaption></figure>
+        <figure><img src="assets/img/jackets-721.webp" width="721" height="934" alt="" loading="lazy"><figcaption>Indoor, outdoor, gate control, mobile patrols</figcaption></figure>
+        <figure><img src="assets/img/coat-864.webp" width="864" height="896" alt="" loading="lazy"><figcaption>Functions, gatherings, private &amp; corporate events</figcaption></figure>
+        <figure><img src="assets/img/g8-768.webp" width="768" height="512" alt="" loading="lazy"><figcaption>Venues, functions and safe travel</figcaption></figure>
+      </div>
     </div>
-    <div class="footer-end">
-      <p>&copy; <span data-year>2026</span> Never Gave Up Security. All Rights Reserved.</p>
-      <p>Developed by <a href="https://africonnectsolutions.co.za/">Africonnect Solutions</a></p>
+  </header>
+  <div class="mast-shade"></div>
+
+  <dialog class="mast-menu" aria-label="Menu">
+    <div class="mast-menu-top">
+      <a class="mast-logo" href="index.html"><img src="assets/img/ngu-lockup-light.svg" width="460" height="100" alt="Never Gave Up Security, home"></a>
+      <button class="mast-close" type="button" aria-label="Close menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     </div>
-  </footer>
-
-  <a class="float" href="https://wa.me/27645315353" target="_blank" rel="noopener" aria-label="WhatsApp Us"><svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp Us</span></a>
-</body>
-
-</html>
+    <nav aria-label="Phone menu">
+      <a href="index.html" style="--n: 0">Home</a>
+      <a href="about.html" aria-current="page" class="is-here" style="--n: 1">About</a>
+      <details style="--n: 2">
+        <summary>Services<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+        <div>
+          <a href="services.html">All services</a>
+          <a href="services.html#residential">Residential Security</a>
+          <a href="services.html#commercial">Commercial Security</a>
+          <a href="services.html#patrol">Access &amp; Patrol Guarding</a>
+          <a href="services.html#events">Event &amp; Function Security</a>
+          <a href="services.html#more">Bouncer &amp; Escort Services</a>
+        </div>
+      </details>
+      <a href="gallery.html" style="--n: 3">Gallery</a>
+      <a href="contact.html" style="--n: 4">Contact</a>
+    </nav>
+    <div class="mast-menu-foot">
+      <p>15 Mignonette Street, Primrose, Germiston<br><a href="mailto:info@nevergaveupsecurity.co.za">info@nevergaveupsecurity.co.za</a></p>
+      <div><a href="tel:+27117769081">Call Us</a><a href="https://wa.me/27645315353" target="_blank" rel="noopener">WhatsApp Us</a></div>
+    </div>
+  </dialog>
+<main id="main" tabindex="-1">
+ <section class="page-hero" aria-labelledby="page-title">
+  <figure class="page-hero-photo"><img src="assets/img/officers-enhanced.webp" width="1365" height="1152" alt="Three uniformed Never Gave Up Security officers in waistcoats and ties" fetchpriority="high"></figure>
+  <div class="page-hero-copy">
+   <h1 id="page-title"><span>About Our</span> <span>Company</span></h1>
+   <p>Reliable, professional security services that meet the everyday safety needs of homes, businesses, and events.</p>
+  </div>
+ </section>
+ <section id="company" class="story" aria-labelledby="company-title">
+  <div class="story-copy">
+   <div><p class="label">Who we are</p><h2 id="company-title">Reliable Protection You Can Trust</h2></div>
+   <div>
+    <p>Never Gave Up Security is a proudly black-owned South African security company, established in 2021 by Sizwe Madonsela. The company was founded with a clear purpose: to provide reliable, professional security services that meet the everyday safety needs of homes, businesses, and events.</p>
+    <p>The company operates 24 hours a day, with its physical offices based in Germiston, Gauteng, while delivering services across multiple areas as required.</p>
+    <p>Our services include residential, commercial, indoor, outdoor, and function guarding. Our guards maintain a visible, disciplined presence while upholding high standards of professionalism and accountability.</p>
+   </div>
+  </div>
+ </section>
+ <section id="mission" class="mission" aria-labelledby="mission-title">
+  <h2 class="label" id="mission-title">Our mission</h2>
+  <p class="mission-text" data-light>To strive towards perfection and to be recognised as the leader in security services.</p>
+ </section>
+ <section id="training" class="officers section wrap" aria-labelledby="training-title">
+  <div>
+   <p class="label">Our officers</p>
+   <h2 id="training-title">Highly screened and well trained</h2>
+   <p>Our officers are hand picked, then trained in:</p>
+  </div>
+  <ul class="training"><li>Basic security functions</li><li>Professional attitude and appearance</li><li>Public relations</li><li>Crisis management</li><li>First Aid</li></ul>
+ </section>
+ <!-- Accreditation: remove "hidden" once the client confirms both certificates were renewed (they expired in June and August 2026) -->
+ <section class="officers section wrap" aria-labelledby="accredited-title" hidden>
+  <h2 id="accredited-title">Registered and accredited</h2>
+  <ul class="training"><li>PSIRA registered <span>Security service provider, registration number 4337966.</span></li><li>B-BBEE Level 1 <span>100% black-owned, with 135% procurement recognition.</span></li></ul>
+ </section>
+ <section id="contact" class="talk is-plain" aria-labelledby="talk-title">
+  <div>
+   <p class="label">Call us, day or night</p>
+   <h2 id="talk-title">Get in touch</h2>
+   <p>Professional protection for your home, business, and events across Gauteng.</p>
+   <div class="talk-actions"><a class="button solid" href="contact.html">Contact Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7"/></svg></a><a class="button hero-second" href="https://wa.me/27645315353" target="_blank" rel="noopener">WhatsApp Us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7"/></svg></a></div>
+  </div>
+  <a class="talk-number" href="tel:+27117769081">011 776 9081</a>
+ </section>
+</main>
+<footer class="footer wrap">
+ <div class="footer-top"><a class="mast-foot-logo" href="index.html"><img src="assets/img/ngu-lockup-light.svg" width="460" height="100" alt="Never Gave Up Security, home"></a><a class="back-top" href="#main">Back to top <span aria-hidden="true">↑</span></a></div>
+ <div class="footer-grid"><div><p class="footer-label">Find us</p><address>15 Mignonette Street<br>Primrose, Germiston, 1401<br>Gauteng, South Africa</address></div><div><p class="footer-label">Call us</p><a href="tel:+27117769081">011 776 9081</a><a href="tel:+27645315353">064 531 5353</a><a href="tel:+27780158774">078 015 8774</a><a href="tel:+27768762922">076 876 2922</a></div><div><p class="footer-label">Email us</p><a href="mailto:info@nevergaveupsecurity.co.za">info@nevergaveupsecurity.co.za</a><a href="mailto:support@nevergaveupsecurity.co.za">support@nevergaveupsecurity.co.za</a><a href="https://wa.me/27645315353" target="_blank" rel="noopener">WhatsApp Us ↗</a></div><nav aria-label="Footer"><a href="index.html">Home</a><a href="about.html" aria-current="page">About</a><a href="services.html" >Services</a><a href="gallery.html" >Gallery</a><a href="contact.html" >Contact</a></nav></div>
+ <div class="footer-wordmark" aria-hidden="true">Never Gave Up<span>Security.</span></div>
+ <div class="footer-bottom"><p>© <span data-year>2026</span> Never Gave Up Security. All Rights Reserved.</p><p>Developed by <a href="https://africonnectsolutions.co.za/">Africonnect Solutions</a> &amp; <a href="https://www.luminacube.co.za/">Lumina Cube</a></p></div>
+</footer>
+</body></html>

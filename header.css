@@ -1,0 +1,170 @@
+/* Shared header for every page: duty strip, main bar, services panel and phone menu. Behaviour is in header.js */
+
+@font-face {
+  font-family: "NGU Sans";
+  src: url("assets/fonts/hankengrotesk.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NGU Display";
+  src: url("assets/fonts/barlow-semicondensed-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "NGU Display";
+  src: url("assets/fonts/barlow-semicondensed-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+@view-transition { navigation: auto; }
+
+:root {
+  --header: 5.75rem;
+  --mast-ink: #141619;
+  --mast-red: #c52b29;
+  --mast-red-dark: #a71f1e;
+  --mast-line: #dcddd9;
+  --mast-edge: var(--edge); /* each page's own side margin, so the logo lines up with its content */
+  --mast-ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+.strip-bar, .mast, .mast-menu { font-family: "NGU Sans", Arial, sans-serif; letter-spacing: 0; }
+.strip-bar a, .mast a, .mast-menu a { color: inherit; text-decoration: none; }
+.mast svg, .mast-menu svg { display: block; flex: none; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- Duty strip: scrolls away, leaving the main bar ---------- */
+
+.strip-bar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; min-height: 2.5rem; padding: 0 var(--mast-edge); background: var(--mast-ink); color: #c9ccce; font-size: .875rem; line-height: 1.3; }
+.strip-bar p { display: flex; align-items: center; gap: .65rem; margin: 0; max-width: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.strip-bar p::before { content: ""; width: .5rem; height: .5rem; border-radius: 50%; background: #ef4a45; }
+.strip-bar strong { color: #fff; font-weight: 600; }
+.strip-links { display: flex; gap: 2rem; }
+.strip-links a { padding: .6rem 0; white-space: nowrap; }
+.strip-links a:hover { color: #fff; }
+
+/* ---------- Main bar ---------- */
+
+.mast { position: sticky; top: 0; z-index: 30; display: flex; align-items: stretch; height: var(--header); padding-left: var(--mast-edge); background: #fff; color: var(--mast-ink); view-transition-name: mast; transition: box-shadow .3s; }
+.mast::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: var(--mast-line); pointer-events: none; }
+.mast.is-stuck { box-shadow: 0 .75rem 2rem -1rem rgb(20 22 25 / .28); }
+.mast-logo { display: flex; align-items: center; flex: none; }
+.mast-logo img { display: block; width: auto; height: 3.6rem; max-width: none; }
+
+.mast-nav { position: relative; display: flex; align-items: stretch; margin-left: auto; margin-right: clamp(1.25rem, 2.4vw, 2.75rem); }
+.mast-item { display: flex; align-items: stretch; }
+.mast-nav a { display: flex; align-items: center; padding: 0 clamp(.7rem, 1.15vw, 1.3rem); font-size: 1.0625rem; font-weight: 600; white-space: nowrap; transition: color .2s; }
+.mast-nav a:hover, .mast-nav .is-open > a { color: var(--mast-red); }
+.mast-nav [aria-current] { box-shadow: inset 0 -4px var(--mast-red); }
+.mast-nav.has-marker [aria-current] { box-shadow: none; }
+.mast-marker { position: absolute; left: 0; bottom: 0; z-index: 1; width: 1px; height: 4px; background: var(--mast-red); transform-origin: left; transition: transform .45s var(--mast-ease), opacity .3s; pointer-events: none; }
+.mast-toggle { display: grid; place-items: center; width: 2rem; margin-left: calc(clamp(.7rem, 1.15vw, 1.3rem) * -1 + .1rem); padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mast-toggle svg { width: 1.05rem; height: 1.05rem; transition: transform .35s var(--mast-ease); }
+.is-open > .mast-toggle svg { transform: rotate(180deg); }
+
+/* Call block, fixed to the right edge of the screen */
+.mast-call { position: relative; z-index: 1; display: flex; align-items: center; gap: 1rem; flex: none; padding: 0 var(--mast-edge) 0 1.75rem; background: var(--mast-red); color: #fff !important; transition: background .25s; }
+.mast-call:hover { background: var(--mast-red-dark); }
+.mast-call svg { width: 1.6rem; height: 1.6rem; }
+.mast-call span { display: block; font-size: .875rem; line-height: 1.25; }
+.mast-call b { display: block; font-size: 1.3125rem; font-weight: 700; line-height: 1.2; letter-spacing: -.01em; white-space: nowrap; }
+
+/* ---------- Services panel ---------- */
+
+.mast-panel { position: absolute; top: 100%; left: 0; right: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) minmax(0, 1.15fr); gap: clamp(2rem, 4vw, 4.5rem); padding: 2.75rem var(--mast-edge) 3rem; background: #fff; box-shadow: 0 2.5rem 3rem -1.5rem rgb(20 22 25 / .35); visibility: hidden; opacity: 0; clip-path: inset(0 0 100% 0); transition: clip-path .45s var(--mast-ease), opacity .2s, visibility .45s; }
+.mast-panel.is-open { visibility: visible; opacity: 1; clip-path: inset(0 0 -5rem 0); }
+.mast-panel h2 { margin: 0; color: var(--mast-ink); font: 700 2.4rem/1 "NGU Display", "Arial Narrow", Arial, sans-serif; letter-spacing: 0; text-transform: uppercase; }
+.mast-panel p { margin: 1rem 0 1.75rem; max-width: 30ch; color: #565b60; font-size: 1.0625rem; line-height: 1.55; }
+.mast-all { display: inline-flex; align-items: center; gap: .75rem; padding-bottom: .35rem; border-bottom: 2px solid var(--mast-red); font-weight: 600; }
+.mast-all svg { transition: transform .35s var(--mast-ease); }
+.mast-all:hover svg { transform: translateX(.3rem); }
+.mast-services { margin: -.6rem 0 0; padding: 0; list-style: none; }
+.mast-services a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .8rem 0; border-bottom: 1px solid var(--mast-line); font-size: 1.1875rem; font-weight: 600; line-height: 1.3; transition: padding .35s var(--mast-ease), color .2s; }
+.mast-services svg { opacity: 0; transform: translateX(-.6rem); transition: opacity .25s, transform .35s var(--mast-ease); }
+.mast-services a:hover, .mast-services a:focus-visible { padding-left: .75rem; color: var(--mast-red); }
+.mast-services a:hover svg, .mast-services a:focus-visible svg { opacity: 1; transform: none; }
+.mast-photos { position: relative; min-height: 17rem; overflow: hidden; background: var(--mast-ink); }
+.mast-photos figure { position: absolute; inset: 0; margin: 0; opacity: 0; transition: opacity .45s; }
+.mast-photos figure.is-on { opacity: 1; }
+.mast-photos img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; }
+.mast-photos figure::after { content: ""; position: absolute; inset: 50% 0 0; background: linear-gradient(transparent, rgb(20 22 25 / .88)); }
+.mast-photos figcaption { position: absolute; inset: auto 1.25rem 1.1rem; z-index: 1; color: #fff; font-weight: 600; line-height: 1.4; }
+.mast-shade { position: fixed; inset: 0; z-index: 25; background: rgb(20 22 25 / .55); opacity: 0; visibility: hidden; transition: opacity .35s, visibility .35s; }
+.mast-shade.is-open { opacity: 1; visibility: visible; }
+
+/* ---------- Phone menu ---------- */
+
+.mast-burger, .mast-close { display: none; place-items: center; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+.mast-menu { inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--mast-ink); color: #fff; overflow: auto; }
+.mast-menu[open] { display: flex; flex-direction: column; }
+.mast-menu::backdrop { background: var(--mast-ink); }
+html:has(.mast-menu[open]) { overflow: hidden; }
+.mast-menu-top { display: flex; align-items: stretch; justify-content: space-between; flex: none; height: var(--header); padding-left: var(--mast-edge); border-bottom: 1px solid #33373b; }
+.mast-close { display: grid; width: var(--header); }
+.mast-close svg { width: 1.75rem; height: 1.75rem; }
+.mast-menu nav { padding: .75rem var(--mast-edge) 2rem; }
+.mast-menu nav > a, .mast-menu summary { display: flex; align-items: center; justify-content: space-between; min-height: 4.25rem; border-bottom: 1px solid #33373b; font-size: 1.85rem; font-weight: 600; letter-spacing: -.025em; cursor: pointer; list-style: none; }
+.mast-menu summary::-webkit-details-marker { display: none; }
+.mast-menu summary svg { width: 1.6rem; height: 1.6rem; transition: transform .35s var(--mast-ease); }
+.mast-menu details[open] summary svg { transform: rotate(180deg); }
+.mast-menu .is-here::after { content: ""; width: .6rem; height: .6rem; background: #ef4a45; }
+.mast-menu summary.is-here::after { order: 1; margin-left: 1rem; }
+.mast-menu summary.is-here svg { order: 2; margin-left: auto; }
+.mast-menu details div { padding: .6rem 0 1rem; border-bottom: 1px solid #33373b; }
+.mast-menu details a { display: block; padding: .65rem 0; color: #c9ccce; font-size: 1.125rem; font-weight: 500; }
+.mast-menu-foot { margin-top: auto; flex: none; }
+.mast-menu-foot p { margin: 0; max-width: none; padding: 0 var(--mast-edge) 1.25rem; color: #c9ccce; font-size: 1rem; line-height: 1.6; }
+.mast-menu-foot div { display: grid; grid-template-columns: 1fr 1fr; }
+.mast-menu-foot div a { display: flex; align-items: center; justify-content: center; min-height: 4.25rem; background: var(--mast-red); font-weight: 700; font-size: 1.0625rem; }
+.mast-menu-foot div a + a { background: #14753c; }
+
+/* Footer uses the same lockup */
+.footer .mast-foot-logo { display: block; align-self: start; }
+.footer .mast-foot-logo img { display: block; width: auto; height: 4rem; max-width: none; }
+
+.mast :focus-visible, .mast-menu :focus-visible, .strip-bar :focus-visible { outline: 3px solid var(--mast-red); outline-offset: -3px; }
+.mast-call:focus-visible, .mast-menu :focus-visible, .strip-bar :focus-visible { outline-color: #fff; }
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 80rem) {
+  .mast-logo img { height: 3.1rem; }
+  .mast-call { padding: 0 1.5rem; }
+  .mast-call span { display: none; }
+  .mast-call b { font-size: 1.125rem; }
+}
+@media (max-width: 64rem) {
+  :root { --header: 4.5rem; }
+  .mast-nav, .mast-panel, .mast-shade { display: none; }
+  .mast-logo { margin-right: auto; }
+  .mast-logo img, .mast-menu-top img { height: 2.85rem; }
+  .mast-burger { display: grid; width: var(--header); background: var(--mast-ink); color: #fff; }
+  .mast-burger svg { width: 1.75rem; height: 1.75rem; }
+}
+@media (max-width: 40rem) {
+  .strip-bar { justify-content: center; min-height: 2.25rem; }
+  .strip-links, .mast-call div { display: none; }
+  .mast-call { justify-content: center; width: var(--header); padding: 0; }
+  .footer .mast-foot-logo img { height: 2.85rem; }
+}
+@media (max-width: 23rem) {
+  .strip-bar [data-duty] { display: none; }
+  .mast-logo img, .mast-menu-top img { height: 2.35rem; }
+  .mast-call, .mast-burger { width: 3.5rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .strip-bar p::before { animation: duty 2.4s infinite; }
+  .mast-panel.is-open .mast-services li { animation: mast-in .5s var(--mast-ease) backwards; animation-delay: calc(var(--n) * 40ms + 60ms); }
+  .mast-menu[open] nav > * { animation: mast-in .55s var(--mast-ease) backwards; animation-delay: calc(var(--n) * 50ms); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mast *, .mast, .mast-shade, .mast-menu * { transition: none !important; }
+  @view-transition { navigation: none; }
+}
+@keyframes duty { 50% { box-shadow: 0 0 0 .35rem rgb(239 74 69 / .22); } }
+@keyframes mast-in { from { opacity: 0; transform: translateY(1rem); } }
