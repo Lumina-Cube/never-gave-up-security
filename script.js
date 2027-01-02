@@ -68,8 +68,12 @@
     });
   }
 
+  /* EMAIL PAUSED: enquiries go by WhatsApp only. To send by email again, set this to true, do the same in send.php,
+     and put the two buttons back in contact.html (the line is there as a comment). */
+  const EMAIL_ON = false;
+
   /* Enquiry forms: the one on the Contact page, and the pop-up that Contact Us and Enquire buttons open on the other pages.
-     Both send to send.php, which emails the business. WhatsApp is the other way to send. */
+     Both open WhatsApp with the message filled in. With email on, both can also send to send.php, which emails the business. */
   const arrow = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 12h15M12 5l7 7-7 7"/></svg>';
   const services = {
     residential: 'Residential Security',
@@ -86,7 +90,7 @@
   };
   const enquiryForm = form => {
     const status = form.querySelector('.sent');
-    const send = form.querySelector('[value="email"]');
+    const send = form.querySelector('[value="email"]'); // not there while email is paused
     const value = name => String(new FormData(form).get(name) || '').trim();
     const message = () => {
       const lines = [`Hello Never Gave Up Security${value('name') ? `, my name is ${value('name')}` : ''}.`];
@@ -124,10 +128,10 @@
     });
     form.addEventListener('submit', async event => {
       event.preventDefault();
-      if (send.disabled) return;
+      if (send?.disabled) return;
       const wrong = Object.keys(rules).filter(name => !check(name));
       if (wrong.length) { form.elements[wrong[0]].focus(); return; }
-      if (event.submitter?.value === 'whatsapp') {
+      if (!EMAIL_ON || !send || event.submitter?.value === 'whatsapp') {
         window.open(`https://wa.me/27645315353?text=${encodeURIComponent(message())}`, '_blank', 'noopener');
         say('Continue in WhatsApp to send your message.');
         return;
@@ -181,7 +185,7 @@
         ${field('area', 'Area', 'autocomplete="address-level2" maxlength="80"', true)}
         ${field('notes', 'Anything we should know?', 'rows="3" maxlength="600"', true, true)}
         <div class="extra" aria-hidden="true"><label>Leave this empty <input name="extra_details" tabindex="-1" autocomplete="off"></label></div>
-        <div class="send"><button class="button primary" type="submit" value="email">Send Enquiry ${arrow}</button><button class="button outline" type="submit" value="whatsapp">Send on WhatsApp ${arrow}</button></div>
+        <div class="send">${EMAIL_ON ? `<button class="button primary" type="submit" value="email">Send Enquiry ${arrow}</button>` : ''}<button class="button ${EMAIL_ON ? 'outline' : 'primary'}" type="submit" value="whatsapp">Send on WhatsApp ${arrow}</button></div>
         <p class="sent" role="status"></p></form></div>`;
       popup.querySelector('.popup-close').addEventListener('click', () => popup.close());
       enquiryForm(popup.querySelector('form'));

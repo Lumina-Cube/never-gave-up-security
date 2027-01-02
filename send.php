@@ -32,6 +32,9 @@ function finish(int $code, string $message, array $errors = []): never
 // LANDLINE: const CALL_INSTEAD = 'Please call 011 776 9081 or send it on WhatsApp.';
 const CALL_INSTEAD = 'Please call 064 531 5353 or send it on WhatsApp.';
 
+/* EMAIL PAUSED: nothing is emailed while this is false. Set it to true here and in script.js, and put the buttons back in contact.html. */
+const EMAIL_ON = false;
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: contact.html', true, 303);
     exit;
@@ -39,6 +42,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $origin = $_SERVER['HTTP_ORIGIN'] ?? '';
 if ($origin !== '' && preg_replace('#^https?://#', '', $origin) !== ($_SERVER['HTTP_HOST'] ?? '')) {
     finish(403, 'Your enquiry was not sent. ' . CALL_INSTEAD);
+}
+
+if (!EMAIL_ON) {
+    finish(503, 'Your enquiry was not sent. ' . CALL_INSTEAD);
 }
 
 /* Read and clean the fields. Only the message may have more than one line. */

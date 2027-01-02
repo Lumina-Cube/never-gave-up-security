@@ -15,7 +15,15 @@ Five plain HTML pages with one stylesheet (`styles.css`) and one script (`script
 
 ## Enquiry form
 
-Contact Us and Enquire buttons open the form as a pop-up (built in `script.js`). The Contact page has the same form on the page. Both send to `send.php`, which emails the business. Needs PHP 8.1 or newer.
+Contact Us and Enquire buttons open the form as a pop-up (built in `script.js`). The Contact page has the same form on the page.
+
+**Email is paused: enquiries go by WhatsApp only.** The email code is complete and was tested with the real mailbox on 2 January 2027. To switch it on again:
+
+1. Set `EMAIL_ON` to `true` in `script.js` and in `send.php`.
+2. In `contact.html`, search for `EMAIL PAUSED` and put the commented line back in place of the one below it.
+3. Check that `to` in `mail/config.php` is the business address.
+
+When it is on, both forms send to `send.php`, which emails the business. Needs PHP 8.1 or newer.
 
 - `mail/config.php` holds the mailbox settings and password. It is private and left out of Git, so upload it to the hosting by hand. `mail/config.example.php` shows what goes in it.
 - `mail/template.php` is the design of the email. `mail/PHPMailer` is the library that sends it (version 7.5.3).
