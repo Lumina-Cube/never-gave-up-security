@@ -1,0 +1,34 @@
+[
+  {
+    "whatsapp_filename": "WhatsApp Image 2027-01-02 at 11.21.37.jpeg",
+    "original": "images/originals/officer-tactical-vest-outdoors.jpeg",
+    "enhanced_master": "images/enhanced/officer-tactical-vest-outdoors.png",
+    "web_image": "assets/img/officer-tactical-vest-outdoors-enhanced.webp",
+    "width": 933,
+    "height": 1685
+  },
+  {
+    "whatsapp_filename": "WhatsApp Image 2027-01-02 at 11.21.37 (1).jpeg",
+    "original": "images/originals/officers-formal-uniforms-garden.jpeg",
+    "enhanced_master": "images/enhanced/officers-formal-uniforms-garden.png",
+    "web_image": "assets/img/officers-formal-uniforms-garden-enhanced.webp",
+    "width": 1100,
+    "height": 1430
+  },
+  {
+    "whatsapp_filename": "WhatsApp Image 2027-01-02 at 11.21.38.jpeg",
+    "original": "images/originals/officer-radio-indoor-portrait.jpeg",
+    "enhanced_master": "images/enhanced/officer-radio-indoor-portrait.png",
+    "web_image": "assets/img/officer-radio-indoor-portrait-enhanced.webp",
+    "width": 1086,
+    "height": 1448
+  },
+  {
+    "whatsapp_filename": "WhatsApp Image 2027-01-02 at 11.21.38 (1).jpeg",
+    "original": "images/originals/team-white-polo-shirts.jpeg",
+    "enhanced_master": "images/enhanced/team-white-polo-shirts.png",
+    "web_image": "assets/img/team-white-polo-shirts-enhanced.webp",
+    "width": 1504,
+    "height": 1046
+  }
+]
