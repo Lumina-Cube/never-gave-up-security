@@ -111,7 +111,8 @@
       const done = document.createElement('div');
       done.className = 'thanks';
       done.tabIndex = -1;
-      done.innerHTML = '<h3>Enquiry sent</h3><p></p><p>Need us right now? Call <a href="tel:+27117769081">011 776 9081</a>, day or night.</p>';
+      // LANDLINE: done.innerHTML = '<h3>Enquiry sent</h3><p></p><p>Need us right now? Call <a href="tel:+27117769081">011 776 9081</a>, day or night.</p>';
+      done.innerHTML = '<h3>Enquiry sent</h3><p></p><p>Need us right now? Call <a href="tel:+27645315353">064 531 5353</a>, day or night.</p>';
       done.querySelector('p').textContent = `Thank you, ${value('name')}. We have your enquiry and will contact you on ${value('phone').replace(/ /g, '\u00a0')}.`;
       form.replaceWith(done);
       done.focus({ preventScroll: true });
@@ -146,7 +147,8 @@
       const errors = Object.entries(reply.errors || {}).filter(([name]) => name in rules);
       errors.forEach(([name, error]) => mark(name, error));
       if (errors.length) form.elements[errors[0][0]].focus();
-      else say(reply.message || 'Your enquiry was not sent. Please call 011 776 9081 or send it on WhatsApp.', true);
+      // LANDLINE: else say(reply.message || 'Your enquiry was not sent. Please call 011 776 9081 or send it on WhatsApp.', true);
+      else say(reply.message || 'Your enquiry was not sent. Please call 064 531 5353 or send it on WhatsApp.', true);
     });
   };
 
@@ -168,7 +170,8 @@
       name === 'notes' ? `<textarea id="popup-notes" name="notes" ${attributes}></textarea>` : `<input id="popup-${name}" name="${name}" ${attributes}>`}${
       name in rules ? `<p class="error" id="popup-${name}-error" data-error="${name}"></p>` : ''}</div>`;
     const build = () => {
-      popup.innerHTML = `<div class="form-panel-side"><h2 id="popup-title">Send an enquiry</h2><p>Tell us what you need protected, or call us any time.</p><a class="popup-number" href="tel:+27117769081">011 776 9081</a></div>
+      /* LANDLINE: <a class="popup-number" href="tel:+27117769081">011 776 9081</a> */
+      popup.innerHTML = `<div class="form-panel-side"><h2 id="popup-title">Send an enquiry</h2><p>Tell us what you need protected, or call us any time.</p><a class="popup-number" href="tel:+27645315353">064 531 5353</a></div>
         <div class="form-panel-main"><button class="popup-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
         <form action="send.php" method="post" novalidate>
         <div class="field is-wide"><label for="popup-service">What do you need?</label><select id="popup-service" name="service"><option value="">Choose a service</option>${Object.values(services).map(service => `<option>${service.replace('&', '&amp;')}</option>`).join('')}</select></div>

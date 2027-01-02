@@ -29,7 +29,8 @@ function finish(int $code, string $message, array $errors = []): never
     exit;
 }
 
-const CALL_INSTEAD = 'Please call 011 776 9081 or send it on WhatsApp.';
+// LANDLINE: const CALL_INSTEAD = 'Please call 011 776 9081 or send it on WhatsApp.';
+const CALL_INSTEAD = 'Please call 064 531 5353 or send it on WhatsApp.';
 
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Location: contact.html', true, 303);
@@ -86,7 +87,8 @@ $log = @fopen(sys_get_temp_dir() . '/ngu-form-' . hash('sha256', __DIR__ . ($_SE
 if ($log && flock($log, LOCK_EX)) {
     $times = array_filter(array_map('intval', explode(',', (string) stream_get_contents($log))), fn (int $time): bool => $time > time() - 600);
     if (count($times) >= 5) {
-        finish(429, 'You have sent several enquiries already. Please wait a few minutes, or call 011 776 9081.');
+        // LANDLINE: finish(429, 'You have sent several enquiries already. Please wait a few minutes, or call 011 776 9081.');
+        finish(429, 'You have sent several enquiries already. Please wait a few minutes, or call 064 531 5353.');
     }
     $times[] = time();
     ftruncate($log, 0);

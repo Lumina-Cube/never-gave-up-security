@@ -9,6 +9,10 @@ Five plain HTML pages with one stylesheet (`styles.css`) and one script (`script
 - Gallery photos sit in rows that show each photo whole. When you change one, set `--w` and `--h` on its button to the photo's width and height.
 - Open `index.html` with VS Code Live Server to preview.
 
+## Phone number (temporary)
+
+064 531 5353 stands in for the landline, 011 776 9081. Every place the landline was has a comment marked `LANDLINE` holding the original. To bring it back, search the project for `LANDLINE`, put the original back in place of the line below it and delete the comment. On the Contact page and in the footers, the comment goes back where it is, next to the other numbers.
+
 ## Enquiry form
 
 Contact Us and Enquire buttons open the form as a pop-up (built in `script.js`). The Contact page has the same form on the page. Both send to `send.php`, which emails the business. Needs PHP 8.1 or newer.
